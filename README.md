@@ -1,4 +1,4 @@
-# AETHERIA — abdulinspace.vercel.app
+# AETHERIA — https://abdulinpace.vercel.app/
 
 A massive explorable 3D sky archipelago built with three.js. Climb from the Spawn Meadows to the Sky Temple, defeat the Void Warden boss, and chase your daily streak.
 
