@@ -76,13 +76,13 @@ export const pieces = {
   warden(piece, kit) {
     const T = kit.THREE;
     const body = kit.mesh([
-      kit.box(2.6, 2.8, 2, "#1b1035", [0, 1.6, 0]),
-      kit.box(1.9, 1.6, 1.5, "#241245", [0, 3.9, 0]),
-      kit.cone(1.5, 1.4, "#2c1870", [0, 5.1, 0]),
-      kit.ball(0.32, "danger", [-0.45, 4.15, -0.85]),
-      kit.ball(0.32, "danger", [0.45, 4.15, -0.85]),
-      kit.box(0.5, 1.9, 0.5, "#1b1035", [-1.7, 1.6, 0]),
-      kit.box(0.5, 1.9, 0.5, "#1b1035", [1.7, 1.6, 0]),
+      kit.box(2.6, 2.8, 2, "#3a2380", [0, 1.6, 0]),
+      kit.box(1.9, 1.6, 1.5, "#4a2da0", [0, 3.9, 0]),
+      kit.cone(1.5, 1.4, "#6b3fd4", [0, 5.1, 0]),
+      kit.ball(0.36, "danger", [-0.45, 4.15, -0.85]),
+      kit.ball(0.36, "danger", [0.45, 4.15, -0.85]),
+      kit.box(0.5, 1.9, 0.5, "#3a2380", [-1.7, 1.6, 0]),
+      kit.box(0.5, 1.9, 0.5, "#3a2380", [1.7, 1.6, 0]),
       kit.ball(0.55, "accent", [0, 6.1, 0]),
     ], "matte");
     const glowMesh = kit.mesh(kit.ball(0.8, "danger", [0, 2.1, 0]), "glow");

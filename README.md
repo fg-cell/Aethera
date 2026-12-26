@@ -8,6 +8,22 @@ A massive explorable 3D sky archipelago built with three.js. Climb from the Spaw
 
 - **Live:** https://abdulinspace.com (see [PUBLISHING.md](PUBLISHING.md) to deploy)
 - **Local:** serve `public/` with any static server (e.g. `node serve.mjs` → http://localhost:8123)
+- **How to play (screenshots + walkthrough):** [HOW-TO-PLAY.md](HOW-TO-PLAY.md)
+
+![AETHERIA title screen](docs/screenshots/title-screen.png)
+
+| Spawn Meadows | Void Warden boss | Phone (portrait) |
+| --- | --- | --- |
+| ![Gameplay in the Spawn Meadows](docs/screenshots/gameplay-meadows.png) | ![Void Warden boss at the Sky Temple](docs/screenshots/void-warden-boss.png) | <img src="docs/screenshots/mobile-gameplay.png" alt="Mobile gameplay" width="180"> |
+
+## How the game works
+
+1. **Start** — press Play on the title screen. You appear on the Spawn Meadows island.
+2. **Climb** — follow the floating islands forward (−z) through Spawn Meadows, the Void Ferry chain, Spinner Canyon, the Bounce Spiral Tower, Sky Bridges West, the Lava Gauntlet, the portal to the Crystal Peaks and up the Grand Stair to the Sky Temple.
+3. **Collect** — touch orbs, coins, gems and stars for points; touch checkpoint flags to set your respawn point.
+4. **Boss** — at the Sky Temple, stomp the **Void Warden's head 5 times** while dodging its shockwave and body. The finish gate stays sealed until it falls.
+5. **Win** — step through the gate. Your **high score** = orbs + streak bonus, your rank (**edition**) updates, and your run joins the local top-5 board.
+6. **Come back daily** — collect at least one orb each day to grow your 🔥 **streak** (missing a day resets it). Everything saves on your device, and the game works fully offline.
 
 ## Features
 
