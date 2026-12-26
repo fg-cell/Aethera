@@ -1,4 +1,4 @@
-# AETHERIA — abdulinspace.com
+# AETHERIA — abdulinspace.vercel.app
 
 A massive explorable 3D sky archipelago built with three.js. Climb from the Spawn Meadows to the Sky Temple, defeat the Void Warden boss, and chase your daily streak.
 
@@ -6,8 +6,7 @@ A massive explorable 3D sky archipelago built with three.js. Climb from the Spaw
 
 ## Play
 
-- **Live:** https://abdulinspace.com (see [PUBLISHING.md](PUBLISHING.md) to deploy)
-- **Local:** serve `public/` with any static server (e.g. `node serve.mjs` → http://localhost:8123)
+- **Live:** https://abdulinspace.vercel.app
 - **How to play (screenshots + walkthrough):** [HOW-TO-PLAY.md](HOW-TO-PLAY.md)
 
 ![AETHERIA title screen](docs/screenshots/title-screen.png)
@@ -72,7 +71,7 @@ wrangler.jsonc     Cloudflare static-assets config
 
 ## Deploying
 
-See [PUBLISHING.md](PUBLISHING.md). Short version: point your host at `public/` and add the domain `abdulinspace.com`. HTTPS is required for offline/PWA features.
+See [PUBLISHING.md](PUBLISHING.md). The live site is hosted on Vercel at **https://abdulinspace.vercel.app** (import the repo, framework preset **Other**, output directory **`public`**, no build command). For the custom domain `abdulinspace.com`, add it under Vercel → Project → Domains. HTTPS is required for offline/PWA features.
 
 ## License
 

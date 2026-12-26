@@ -2,6 +2,17 @@
 
 The game is a static site. Everything lives in `public/` — no build step, no server code, works offline after first load.
 
+**Live now:** **https://abdulinspace.vercel.app** (Vercel)
+
+## Deploying to Vercel (current setup)
+1. Vercel → **Add New… → Project** → import `fg-cell/Aethera`.
+2. Framework preset: **Other**. Root directory: `./`. Build command: **empty**. Output directory: **`public`**.
+3. Deploy — every push to `main` now auto-deploys to `abdulinspace.vercel.app`.
+4. Custom domain (optional): Project → **Settings → Domains → Add** `abdulinspace.com` and `www.abdulinspace.com`, then point DNS at Vercel as shown.
+5. HTTPS is automatic on Vercel, so the offline service worker works out of the box.
+
+The sections below cover other hosts (Cloudflare, Netlify, Nginx) and the custom domain setup.
+
 ## Files to deploy
 Upload the contents of `public/` to your host's web root (the folder that serves `abdulinspace.com`):
 - `index.html`, `main.js`, `styles.css`, `theme.css`, `manifest.webmanifest`, `sw.js`
