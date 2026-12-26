@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#2b2a5e">
+  <meta name="description" content="AETHERIA on abdulinspace.com — a massive 3D sky archipelago. Daily streaks, high scores, editions, and the Void Warden boss at the Sky Temple.">
+  <meta property="og:title" content="AETHERIA — abdulinspace.com">
+  <meta property="og:description" content="Climb the Shattered Sky Archipelago, stomp the Void Warden, grow your daily streak.">
+  <meta property="og:type" content="website">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- The title, every word on screen and the look come from game/level.js. -->
+  <title>AETHERIA — abdulinspace.com</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffc94a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <!-- three.js is included in vendor/, so the game needs no network access. -->
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/": "./vendor/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D game view"></canvas>
+  <div id="ui"></div>
+
+  <!-- Shown instead of the game when WebGL is not available -->
+  <div id="fallback" class="panel">
+    <h2>3D could not start</h2>
+    <p class="lead">This game needs WebGL. Try a recent browser with hardware acceleration turned on, then reload.</p>
+    <div class="actions"><button class="primary" type="button" onclick="location.reload()">Reload</button></div>
+  </div>
+
+  <script type="module" src="main.js" onerror="document.body.classList.add('no-3d')"></script>
+  <script>
+    // Offline support: register the service worker that caches the whole game.
+    if ("serviceWorker" in navigator) {
+      addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").then((reg) => {
+          document.documentElement.dataset.offlineReady = "1";
+        }).catch(() => {});
+      });
+    }
+    // Keep the install prompt so the in-game "Install" button can use it on phones.
+    addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      window.__aetherInstallPrompt = e;
+      document.documentElement.dataset.installable = "1";
+      document.dispatchEvent(new CustomEvent("aether-installable"));
+    });
+    addEventListener("appinstalled", () => { window.__aetherInstallPrompt = null; });
+    // Little offline/online badge.
+    const showNet = () => {
+      document.documentElement.dataset.online = navigator.onLine ? "1" : "0";
+      const el = document.getElementById("aether-net");
+      if (el) el.textContent = navigator.onLine ? "" : "⚡ Offline — still playable";
+    };
+    addEventListener("online", showNet);
+    addEventListener("offline", showNet);
+    addEventListener("DOMContentLoaded", showNet);
+  </script>
+</body>
+</html>

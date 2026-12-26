@@ -1,0 +1,14 @@
+{
+  "name": "AETHERIA — abdulinspace.com",
+  "short_name": "Aetheria",
+  "description": "A massive 3D sky archipelago with daily streaks, high scores, editions and the Void Warden boss.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#2b2a5e",
+  "theme_color": "#2b2a5e",
+  "icons": [
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%232b2a5e'/%3E%3Ccircle cx='256' cy='256' r='140' fill='%23ffc94a'/%3E%3C/svg%3E", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}
