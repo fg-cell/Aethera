@@ -1,94 +1,63 @@
-# Browser Game 3D
+# AETHERIA — abdulinspace.com
 
-Three.js obstacle course. **public/game/level.js** uses `export default {`. Exact matches on a fresh copy:
-- `title: "Sky Hop"`, `tagline: "A tiny obstacle course"`, `look: "meadow"`, `lookDark: "dusk"`
-- `goal: "finish"`, `timeLimit: 0`, `speed: 7`, `doubleJump: false`, `hat: "sprout"`, `camera: { mode: "follow", distance: 8.5 }`
+A massive explorable 3D sky archipelago built with three.js. Climb from the Spawn Meadows to the Sky Temple, defeat the Void Warden boss, and chase your daily streak.
 
-Static ES modules. Freecode preview serves `public/index.html` with no install or build. On Linux serve public/ on $PORT. Stock freecode.jsonc selects Worker, wrangler.jsonc serves ./public. Use these exact matches first. Read individual files for missing context.
+![Three.js](https://img.shields.io/badge/three.js-r170-black) ![PWA](https://img.shields.io/badge/PWA-offline--ready-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-Keep a reachable goal and a platform under the spawn. A title change also changes the save prefix. New rules or pieces: **public/game/custom.js**. New palette: **public/theme.css** (`--sky`, `--ground`, `--player`, `--accent`). Keep bundled three.js in public/vendor. Leave engine, world, controls, HTML and manifests alone for level changes.
+## Play
 
-- **Level edits:** `pieces: [` starts the course. Match the full camera object because the mode also appears in a comment. Press Play, use arrows or WASD to move, Space to jump and drag to orbit.
-- **Custom scene:** public/main.js imports public/game/custom.js. Add a named setup(game) function above `export const pieces = {` to add objects to game.scene once. Use onStart for resets and onUpdate for play ticks. The existing portal example shows collision triggers. Import extra modules from this file.
-- **Independent experience:** if the player and level model do not fit, public/index.html already provides canvas#scene, #ui and a local import map for `import * as THREE from "three"`. Point its single `src="main.js"` at your own module under public/. Keep the map and local vendor files. Avoid running two loops on one canvas.
+- **Live:** https://abdulinspace.com (see [PUBLISHING.md](PUBLISHING.md) to deploy)
+- **Local:** serve `public/` with any static server (e.g. `node serve.mjs` → http://localhost:8123)
 
-## level.js settings
+## Features
 
-- `title`, `tagline`, `intro`: the title screen. `text: { ... }` overrides any other wording: `play resume restart again retry pause pauseKicker win winKicker lose loseKicker timeUp checkpoint needAll best pickups deaths`.
-- `look`: `meadow` (bright, rounded), `dusk` (sunset, serif, stars), `frost` (snow, crisp), `candy` (pink, chunky), `neon` (night, glowing, monospace), `canyon` (desert, slab serif). Sets sky, sun, fog, surface colours and menu style together. `lookDark` is used in dark mode; delete it to always use `look`. Preview with `?look=neon`.
-- `goal`: `"finish"` (reach the gate), `"collect"` (get every pickup), `"both"`, `"survive"` (last until `timeLimit`). `timeLimit`: seconds, the timer counts down and running out is the fail screen (0 = count up).
-- `hud`: any of `"pickups" "timer" "deaths" "checkpoints" "lives" "score"`, in order.
-- `player`: `speed` 7, `jump` 10.5 (0 = no jumping, hides the jump button), `doubleJump` false (or a number of air jumps), `lives` 0 (0 = unlimited), `hat` `sprout|antenna|ears|crown|cap|none`, `color`, `start: [x, y, z]`.
-- `camera`: `mode` `"follow"` (third person, drag or Q/E to turn), `"top"` (top-down, fixed), `"first"` (first person). Optional `distance`, `angle` (degrees above the horizon), `fov`.
-- `scenery`: `clouds`, `islands` (far background, 0 = none), `grass` (tufts on `ground` platforms), `seed`.
-- `emblem`: title icon, `orb|coin|gem|star|flag` (default: the pickup shape). `tune: { gravity: 28, coyoteTime: 0.12 }` overrides engine numbers.
+- **Huge 3D world** — 140+ hand-placed pieces across 6 zones: Spawn Meadows, Void Ferry chain, Spinner Canyon, Bounce Spiral Tower, Lava Gauntlet, Portal Peaks and the Grand Stair.
+- **Boss encounter — Void Warden** at the Sky Temple: stomp its head 5 times while dodging shockwaves to unlock the finish gate.
+- **Daily streak 🔥** — play once a day to grow it (best streak tracked).
+- **High score & editions 🏆** — New Explorer → Skywalker → Orb Hunter → Warden-Slayer → Void-Born Legend, plus a local top-5 leaderboard.
+- **Phone-first controls 📱** — virtual joystick + jump button, safe-area layout, portrait FOV, reduced GPU load on touch devices.
+- **Works offline ⚡** — installable PWA with a service worker (`public/sw.js`) that precaches the whole game.
+- **42 orbs, 10 checkpoints, portals, moving platforms, spinners, hazards, double jump.**
+- **Zero dependencies to install** — three.js is bundled in `public/vendor`.
 
-## Pieces cheat sheet
+## Controls
 
-`pieces` is a list of `{ type, at: [x, y, z], ... }`. x is right, y is up, forward is **-z**. Sizes are `[wide, tall, deep]`. The player is 1.15 tall, jumps about 2 high and 4.5 far (bounce pad: 5 high).
-
-Stand-on pieces: `at` is the centre of the **top** face.
-
-| type | what it is | options (default) |
+| Action | Keyboard | Touch |
 | --- | --- | --- |
-| `platform` | island with a coloured top | `size` [4,1.4,4], `color` "ground", `body` "earth" |
-| `block` | plain solid box, crate | `size` [2,2,2], `color` "stone" |
-| `moving` | sliding or lifting platform | `size` [3,0.6,3], `move` [4,0,0], `time` 2.5, `color` "wood" |
-| `ramp` | walkable slope, top rises from `at` | `size` [3,1,6], `rise` 2, `dir` "z-" (`x+ x- z+ z-` = uphill side) |
-| `bounce` | pad that launches the player | `size` [2.4,0.5,2.4], `power` 17 |
-| `lava` | glowing kill slab | `size` [4,0.4,4], `color` "danger" |
+| Move | WASD / arrows | Left stick |
+| Jump / double jump | Space | Right button |
+| Orbit camera | Drag, Q / E | Drag |
+| Pause, mute | P / Esc, M | HUD buttons |
 
-Standing pieces: `at` is the spot they stand on, so reuse a platform's `at`.
+## Project structure
 
-| type | what it is | options (default) |
-| --- | --- | --- |
-| `wall` | solid wall | `size` [6,2.5,1], `color` "stone" |
-| `pickup` | collectible, floats 1.1 above `at` | `shape` `orb|coin|gem|star`, `value` 1, `color` |
-| `checkpoint` | flag; respawn point once touched | `color` |
-| `finish` | chequered gate, wins the run | `turn` 90 to face along x |
-| `spinner` | sweeping bar that knocks you off | `length` 6, `speed` 1.6 (negative = other way), `height` 0.55, `deadly` |
-| `hazard` | spiky ball; with `move` it patrols | `scale` 1 |
-| `tree` `pine` `rock` `bush` `cactus` `crystal` `lamp` | decoration (bush is not solid) | `scale` 1, `turn` |
-
-Options for **any** piece:
-
-- `move: [dx, dy, dz]` with `time` (seconds each way) and `phase` (seconds of head start): glides there and back. The player rides moving platforms.
-- `count: 5, step: [2, 0, 0]`: repeats the piece in a row.
-- `color`: a look colour (`ground earth stone wood leaf accent player danger`) or any CSS colour.
-- `deadly: true` (touching costs a life), `hidden: true` (invisible, for a kill zone), `solid: false` (walk through), `turn` (degrees).
-
-Falling below the level counts as a fall: back to the last checkpoint (or the start).
-
-## Grid levels: `map`
-
-For mazes, rooms and tile levels add `map` (with or without `pieces`). One character per cell, centred on `at`:
-
-```js
-map: {
-  at: [0, 0, 0], cell: 2, wallHeight: 2.2, floor: "ground", wall: "stone",
-  rows: [
-    "#######",
-    "#S.o..#",
-    "#.##~.#",
-    "#..C.F#",
-    "#######",
-  ],
-  legend: { B: { type: "hazard", move: [4, 0, 0] } }, // optional: your own letters
-},
+```
+public/            ← deploy this folder
+  index.html       entry page, import map, service-worker registration
+  main.js          engine wiring
+  styles.css       HUD + responsive phone layout
+  theme.css        colour looks
+  manifest.webmanifest
+  sw.js            offline cache
+  engine/          renderer, input, loop, audio, particles, look, settings
+  game/            level.js (the world), custom.js (boss + streaks), pieces, player, camera, hud, world, scenery
+  vendor/          bundled three.js + addons
+PUBLISHING.md      deployment guide (Cloudflare / Netlify / Nginx)
+serve.mjs          tiny local preview server
+wrangler.jsonc     Cloudflare static-assets config
 ```
 
-`#` wall, `.` floor, space = hole, `S` start, `F` finish, `C` checkpoint, `o` pickup, `~` lava, `^` bounce, `T` tree, `X` hazard. A top-down maze is this plus `camera: { mode: "top" }` and `player: { jump: 0 }`.
+## Editing the game
 
-## custom.js API
+- **The world** lives in [public/game/level.js](public/game/level.js) — a list of `{ type, at: [x, y, z], ... }` pieces.
+- **Custom pieces and rules** (Void Warden, portal, arch, streak/high-score hooks) live in [public/game/custom.js](public/game/custom.js).
+- **Looks** are CSS variables in [public/theme.css](public/theme.css).
+- After changing files, bump `VERSION` in `public/sw.js` so installed phones pick up the update.
 
-`export const pieces = { name(piece, kit) { return { mesh, ... } } }` adds a type; `piece` is its entry from `level.js`. Return:
+## Deploying
 
-- `mesh` (required): `kit.mesh(parts, "matte" | "facet" | "glow")`, several joined with `kit.group(a, b)`. Parts: `kit.box(w, h, d, color, [x, y, z])`, `kit.ball(r, color, at)`, `kit.cylinder(r, h, color, at)`, `kit.cone(r, h, color, at)`, or `kit.part(anyThreeGeometry, color, at)` with `kit.THREE`. Positions are relative to the piece's `at`.
-- `solid`: `kit.under(w, h, d)` (stand on it) or `kit.on(w, h, d)` (bump into it). `touch`: same boxes, the trigger area.
-- `onTouch(game, self)`, `onLand(game, self)` (player stands on it), `update(self, time, dt, game)` every frame, `reset(self)` on restart. `self.group` is its three.js object; `self.remove()` deletes it.
+See [PUBLISHING.md](PUBLISHING.md). Short version: point your host at `public/` and add the domain `abdulinspace.com`. HTTPS is required for offline/PWA features.
 
-Rules: export any of `setup(game)` (once on load), `onStart(game)` (each restart), `onUpdate(game, dt)`, `onPickup(game, piece)`, `onCheckpoint(game, piece)`, `onDie(game)`, `onWin(game)`.
+## License
 
-`game`: `player` (`position`, `velocity`, `reset([x, y, z])`, `onGround`), `time`, `score`, `collected`, `deaths`, `lives`, `pieces`, `config` (`config.player.speed` ...), `level`, `scene`, `camera`, and `die()`, `win()`, `lose("Title")`, `say("message")`, `sound("pickup" | "jump" | "bounce" | "hit" | "checkpoint" | "win" | "fall")`, `burst(position)`.
-
-Q/E rotates the camera, P pauses, M mutes. Phones get a stick and a jump button.
+MIT — see [LICENSE](LICENSE).
